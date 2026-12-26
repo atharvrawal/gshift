@@ -289,6 +289,39 @@ private slots:
         QCOMPARE(memory->sectors[1], realProfile());    // back to exactly what it was
     }
 
+    void aMouseThatCantBeReadSaysWhyAndKeepsSayingIt() {
+        bool broken = true;
+        Backend backend([&] {
+            if (broken) throw MouseError("no permission");
+            return mouse();
+        }, Store(dir->filePath("p"), dir->filePath("b")));
+        backend.connectMouse();
+        QCOMPARE(backend.status(), QString("error"));
+        QCOMPARE(backend.statusMessage(), QString("no permission"));
+        QSignalSpy changes(&backend, &Backend::statusChanged);
+        backend.connectMouse();
+        QCOMPARE(changes.count(), 0);
+        broken = false;
+        backend.connectMouse();
+        QCOMPARE(backend.status(), QString("ready"));
+    }
+
+    void aFailedSaveKeepsTheEdits() {
+        Backend backend([this] { return mouse(); }, Store(dir->filePath("p"), dir->filePath("b")));
+        backend.connectMouse();
+        backend.setBinding(4, true, "macro hold: f19 wait:100");
+        memory->refuseAfter = 3;
+        QSignalSpy notices(&backend, &Backend::notice);
+        backend.save();
+        QCOMPARE(notices.count(), 1);
+        QVERIFY(notices[0][1].toBool());
+        QCOMPARE(backend.changes(), 1);
+        memory->refuseAfter = -1;
+        backend.save();
+        QCOMPARE(backend.changes(), 0);
+        QCOMPARE(mouse()->read().shift[4].toText(), QString("macro hold: f19 wait:100"));
+    }
+
     void backendKnowsWhenGshiftIsHeld() {
         Backend backend([this] { return mouse(); }, Store(dir->filePath("p"), dir->filePath("b")));
         backend.connectMouse();

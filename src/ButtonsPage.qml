@@ -42,7 +42,11 @@ Item {
         RowLayout {
             id: top
             Layout.fillWidth: true
-            Layout.fillHeight: true
+            // The table and the mouse get what the editor doesn't need, up to
+            // a comfortable size. On a tall window the rest is left at the end.
+            readonly property real editorHeight: 92 + Math.min(page.width / 22.5, 56) * 7.25
+            Layout.fillHeight: false
+            Layout.preferredHeight: Math.max((page.height - 29) * .5, Math.min(page.height - 29 - editorHeight, 505))
             spacing: 26
 
             ColumnLayout {
@@ -93,7 +97,7 @@ Item {
                         readonly property bool down: backend.pressedMask >> modelData & 1
                         Layout.fillWidth: true
                         Layout.fillHeight: true
-                        Layout.maximumHeight: 48
+                        Layout.maximumHeight: 52
                         spacing: 6
 
                         Text {
@@ -215,9 +219,7 @@ Item {
         EditorPanel {
             id: editor
             Layout.fillWidth: true
-            // Room for its heading and a keyboard as wide as the page, unless
-            // the window is too short for that and the table both.
-            Layout.preferredHeight: Math.min(92 + Math.min(page.width / 22.5, 50) * 7.25, page.height * .5)
+            Layout.fillHeight: true
             button: page.button
             shifted: page.shifted
         }

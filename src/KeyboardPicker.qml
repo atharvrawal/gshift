@@ -9,7 +9,7 @@ Item {
     signal modPicked(string id)
     signal keyPicked(string id)
 
-    readonly property real unit: Math.min(width / 22.5, height / 7.25)
+    readonly property real unit: Math.min(width / 22.5, height / 7.25, 56)
     readonly property color ink: shifted ? theme.accent : theme.text
     readonly property color inkText: shifted ? theme.accentForeground : theme.background
 

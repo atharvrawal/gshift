@@ -121,9 +121,9 @@ ApplicationWindow {
                 }
                 Item { Layout.fillWidth: true }
                 Text {
-                    text: !win.ready ? "" : backend.saving ? qsTr("Saving") : backend.changes ? qsTr("%n changes not on the mouse yet", "", backend.changes)
+                    text: !win.ready ? (backend.buttons.length ? qsTr("The mouse is unplugged") : "") : backend.saving ? qsTr("Saving") : backend.changes ? qsTr("%n changes not on the mouse yet", "", backend.changes)
                                                                                               : qsTr("Everything is on the mouse")
-                    color: backend.changes ? theme.warning : theme.dim
+                    color: backend.changes || !win.ready ? theme.warning : theme.dim
                     elide: Text.ElideRight
                     Layout.maximumWidth: 320
                     font.family: win.fontFamily

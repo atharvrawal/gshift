@@ -61,7 +61,9 @@ void Backend::look() {
 }
 
 void Backend::connectMouse() {
-    setStatus("loading");
+    // A retry keeps showing what went wrong until it works.
+    if (m_status != "error")
+        setStatus("loading");
     struct Result {
         std::shared_ptr<Mouse> mouse;
         Config config, factory;
