@@ -1,0 +1,21 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="ActionButton.qml">ActionButton.qml</file>
+        <file alias="BindingCell.qml">BindingCell.qml</file>
+        <file alias="BindingLabel.qml">BindingLabel.qml</file>
+        <file alias="ButtonsPage.qml">ButtonsPage.qml</file>
+        <file alias="ChoiceGrid.qml">ChoiceGrid.qml</file>
+        <file alias="DpiPage.qml">DpiPage.qml</file>
+        <file alias="EditorPanel.qml">EditorPanel.qml</file>
+        <file alias="Field.qml">Field.qml</file>
+        <file alias="KeyCap.qml">KeyCap.qml</file>
+        <file alias="KeyboardPicker.qml">KeyboardPicker.qml</file>
+        <file alias="MacroEditor.qml">MacroEditor.qml</file>
+        <file alias="Main.qml">Main.qml</file>
+        <file alias="MouseDrawing.qml">MouseDrawing.qml</file>
+        <file alias="PresetsPage.qml">PresetsPage.qml</file>
+        <file alias="Recorder.qml">Recorder.qml</file>
+        <file alias="Segmented.qml">Segmented.qml</file>
+        <file alias="i18n/en.json">i18n/en.json</file>
+    </qresource>
+</RCC>

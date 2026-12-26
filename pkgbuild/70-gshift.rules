@@ -1,0 +1,2 @@
+# Lets the logged-in user configure the Logitech G402's onboard memory without root.
+SUBSYSTEM=="hidraw", KERNEL=="hidraw*", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c07e", TAG+="uaccess"

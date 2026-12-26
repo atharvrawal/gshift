@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=gshift
+Comment=Change what your Logitech G402's buttons do
+Exec=gshift
+Icon=gshift
+Terminal=false
+Categories=Settings;HardwareSettings;
+Keywords=mouse;logitech;g402;macro;dpi;buttons;keybinds;
+StartupWMClass=gshift
