@@ -21,8 +21,8 @@ Item {
         { spec: "macro hold: scroll:-1 wait:40", text: backend.describe("macro hold: scroll:-1 wait:40").text, hint: qsTr("Keeps going while held") },
         { spec: "tilt-left", text: qsTr("Scroll left") },
         { spec: "tilt-right", text: qsTr("Scroll right") },
-        { spec: "button-6", text: qsTr("Button 6"), hint: qsTr("Extra button for games") },
-        { spec: "button-7", text: qsTr("Button 7"), hint: qsTr("Extra button for games") }
+        { spec: "button-6", text: qsTr("Button 6"), hint: qsTr("Most games can’t see this one") },
+        { spec: "button-7", text: qsTr("Button 7"), hint: qsTr("Most games can’t see this one") }
     ]
     readonly property var dpiChoices: [
         { spec: "dpi-up", text: qsTr("DPI up"), hint: qsTr("Next level, stops at the last") },
@@ -141,7 +141,7 @@ Item {
                     }
                     Text {
                         Layout.fillWidth: true
-                        text: panel.tab === "keys" ? qsTr("or click one below. F13 to F24 are free on most desktops, so they never clash.")
+                        text: panel.tab === "keys" ? qsTr("or click one below. F13 to F19 are usually free for your own desktop shortcuts.")
                             : panel.tab === "off" ? qsTr("or pick another kind above. For now this button does nothing.")
                             : qsTr("or pick one of these.")
                         color: theme.dim

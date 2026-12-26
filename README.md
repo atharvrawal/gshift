@@ -35,6 +35,11 @@ the udev rule that lets you configure the mouse without root.
   gshift won't create one.
 - Left, right, and wheel click are locked until you unlock them, and a layout
   with no left click is never saved.
+- For games, bind Back, Forward, or ordinary keys the game doesn't use, such as
+  the numpad. Windows only knows five mouse buttons, so games running in Proton
+  don't see Button 6 and up, and many miss F13 to F24.
+- F13 to F19 suit desktop shortcuts. Linux gives F20 to F22 to the microphone and
+  the touchpad.
 - Macros share 1022 bytes. A key press takes 6 and a pause takes 3.
 - The mouse sends keys by their place on a US keyboard. On another layout, typed
   text comes out as if you had pressed those places.
