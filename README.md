@@ -18,12 +18,24 @@ stored on the mouse, so they work on any computer with nothing running.
 
 ## Install
 
+On Arch or [Omarchy](https://omarchy.org):
+
 ```sh
+git clone https://github.com/atharvrawal/gshift
+cd gshift
 bin/install
 ```
 
 This builds a package with `makepkg` and installs it with the launcher entry and
-the udev rule that lets you configure the mouse without root.
+the udev rule that lets you configure the mouse without root. Nothing runs in the
+background: open it to change something, and close it when you're done.
+
+On other distributions, `bin/build` needs a recent Qt 6 (6.12 here; base, declarative,
+Wayland client, with private headers) and wayland-protocols. Then copy
+`pkgbuild/70-gshift.rules` to `/etc/udev/rules.d/` and plug the mouse in again.
+This hasn't been tried outside Arch.
+
+Only the G402 (USB ID `046d:c07e`) is supported.
 
 ## Good to know
 
@@ -92,3 +104,7 @@ The format was worked out by [libratbag](https://github.com/libratbag/libratbag)
 firmware 90.03.
 
 `bin/build` builds, and `bin/test` runs the tests against a simulated mouse.
+
+## License
+
+MIT. This project isn't affiliated with or endorsed by Logitech.
